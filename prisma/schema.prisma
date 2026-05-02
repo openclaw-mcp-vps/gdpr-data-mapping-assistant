@@ -1,0 +1,20 @@
+// Reference schema for data mapping semantics. This project intentionally does not
+// use Prisma runtime in production, and stores scan metadata as JSON files.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ScanResult {
+  id            String   @id @default(cuid())
+  projectName   String
+  filesScanned  Int
+  findingsCount Int
+  riskLevel     String
+  createdAt     DateTime @default(now())
+}
